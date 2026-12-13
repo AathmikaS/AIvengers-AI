@@ -14,9 +14,10 @@ class DuplicateStudentEmailError(Exception):
     """Raised when a student email is already in use."""
 
 
-def create_student(db: Session, data: StudentCreate) -> Student:
+def create_student(db: Session, data: StudentCreate, *, access_token_hash: str | None = None) -> Student:
     values = data.model_dump()
     values["skills"] = normalize_skill_names(values["skills"])
+    values["access_token_hash"] = access_token_hash
     student = Student(**values)
     db.add(student)
     try:

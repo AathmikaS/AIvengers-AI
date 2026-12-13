@@ -2,10 +2,11 @@
 
 import streamlit as st
 
-from frontend.ui import api_client, request_result
+from frontend.ui import api_client, request_result, student_access_control
 
 
 st.set_page_config(page_title="AIvengers-AI", page_icon="🎓", layout="wide")
+student_access_control()
 st.title("CareerPath AI")
 st.caption("A practical workspace for student profiles, careers, learning, and interview preparation.")
 

@@ -1,8 +1,9 @@
 import streamlit as st
 
-from frontend.ui import api_client, request_result
+from frontend.ui import api_client, request_result, student_access_control
 
 st.set_page_config(page_title="Performance Prediction | CareerPath AI", layout="wide")
+student_access_control()
 st.title("Student Performance Prediction")
 st.warning("Experimental supportive estimate only. Do not use it to exclude, rank, or make high-stakes decisions about a student.")
 st.caption("Enter the validated academic features required by the trained model.")

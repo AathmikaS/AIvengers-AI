@@ -8,21 +8,21 @@
 
 | Check | Result | Evidence / scope |
 |---|---|---|
-| Full unit and route/service suite | **93 passed, 0 failed** | All `tests/test_*.py` tests, 10.84 seconds from the fresh `.venv` on the final run. |
-| Full student journey | **Passed** | `tests/test_journey_integration.py` creates a temporary SQLite profile, imports a PDF, verifies normalized skills, requests recommendations, skill gaps, learning roadmap and performance prediction, then exercises admission abstention and interview evaluation through the route handlers. |
+| Full unit and route/service suite | **97 passed, 0 failed** | All `tests/test_*.py` tests, 9.76 seconds from the pinned `.venv`. |
+| Full student journey | **Passed at service/handler level; protected profile flow passed over HTTP** | `tests/test_journey_integration.py` creates a temporary SQLite profile, imports a PDF, verifies normalized skills, requests recommendations, skill gaps, learning roadmap and performance prediction, then exercises admission abstention and interview evaluation through route handlers. `tests/test_students.py` exercises create, owner-token access control, cross-student denial, profile read, journey, and administrator listing through local Uvicorn HTTP. |
 | Resume invalid inputs | **Passed** | Unsupported extension, MIME mismatch, empty/malformed PDF, malformed DOCX, scanned PDF/OCR message, and oversized upload are rejected; temporary files are removed. |
 | Database failure behavior | **Passed** | A simulated SQLAlchemy operational error makes the health connectivity check return `False`; duplicate-email and missing-student API handlers are also covered. |
 | Gemini missing key, quota and network | **Passed with injected failures** | Missing credentials avoid provider invocation; injected 429/quota and network exceptions fall back locally for admissions and interview feedback. No live Gemini request was made. |
 | Admission evidence, citations and abstention | **Passed on synthetic approved documents** | Tests verify supported answer citation/page, rejection of an unsupported numeric claim, no-match abstention, and no-index abstention. No institution-specific admission documents were available for this review. |
 | Saved model load and prediction | **Passed** | The checked-in pipeline loads and predicts. The training test also serializes a fresh pipeline to temporary files, reloads it, predicts, and compares its results with saved metadata. |
-| Frontend/API adapter | **Passed** | Mock transport tests check request URL/method, multipart upload, and readable validation errors. `python -m compileall -q frontend` also passed. |
+| Frontend/API adapter | **Passed** | Mock transport tests check request URL/method, multipart upload, readable validation errors, and owner-token isolation between clients. `python -m compileall -q frontend` also passed. |
 | Whitespace check | **Passed** | `git diff --check` found no whitespace errors. |
 
 The full suite emitted eight dependency warnings: AnyIO and Starlette deprecations, plus SciPy's L-BFGS deprecation during training. They did not fail tests.
 
 ### HTTP transport limitation
 
-The journey integration test exercises real services, a temporary SQLite database, and route-handler functions, but not a single full student journey request through ASGI. In this environment, Starlette `TestClient` hung on a minimal synchronous FastAPI route with both the initially resolved HTTPX 0.29.0 and the pinned HTTPX 0.28.1; an HTTPX `ASGITransport` smoke test also hung. Endpoint registration and route-handler behavior are covered separately. As a separate live-process check, Uvicorn `/health` and `/openapi.json` and the Streamlit `/_stcore/health` endpoint were successfully queried over local loopback from the fresh environment. Recheck full HTTP journey transport in CI or an environment with a working ASGI test client.
+In-process Starlette and HTTPX ASGI transports hung in this environment. Student HTTP integration coverage therefore launches a local Uvicorn process and exercises HTTP over loopback. A browser-driven Streamlit workflow is not automated.
 
 ## AI/ML validation results
 

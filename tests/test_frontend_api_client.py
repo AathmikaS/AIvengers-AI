@@ -44,3 +44,23 @@ def test_api_client_uploads_multipart_file() -> None:
         assert result == {"skills": ["Python"]}
     finally:
         client.close()
+
+
+def test_api_clients_keep_student_tokens_isolated() -> None:
+    observed = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        observed.append(request.headers.get("Authorization"))
+        return httpx.Response(200, json={"ok": True})
+
+    first = APIClient(transport=httpx.MockTransport(handler))
+    second = APIClient(transport=httpx.MockTransport(handler))
+    first.set_access_token("owner-one")
+    second.set_access_token("owner-two")
+    try:
+        first.get("/students/1")
+        second.get("/students/2")
+    finally:
+        first.close()
+        second.close()
+    assert observed == ["Bearer owner-one", "Bearer owner-two"]

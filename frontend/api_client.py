@@ -16,13 +16,20 @@ class APIClient:
     def __init__(self, base_url: str | None = None, *, transport: httpx.BaseTransport | None = None):
         self.base_url = (base_url or os.getenv("CAREERPATH_API_URL", "http://127.0.0.1:8000")).rstrip("/")
         self._client = httpx.Client(base_url=self.base_url, timeout=60.0, transport=transport)
+        self._access_token: str | None = None
+
+    def set_access_token(self, token: str | None) -> None:
+        self._access_token = token.strip() if token and token.strip() else None
 
     def close(self) -> None:
         self._client.close()
 
     def request(self, method: str, path: str, **kwargs: Any) -> Any:
+        headers = dict(kwargs.pop("headers", {}) or {})
+        if self._access_token:
+            headers["Authorization"] = f"Bearer {self._access_token}"
         try:
-            response = self._client.request(method, path, **kwargs)
+            response = self._client.request(method, path, headers=headers, **kwargs)
         except httpx.TimeoutException as exc:
             raise APIError("The API took too long to respond. Please try again.") from exc
         except httpx.RequestError as exc:

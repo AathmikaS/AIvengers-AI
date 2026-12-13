@@ -1,8 +1,9 @@
 import streamlit as st
 
-from frontend.ui import api_client, fetch_roles, request_result
+from frontend.ui import api_client, fetch_roles, request_result, student_access_control
 
 st.set_page_config(page_title="Interview Practice | CareerPath AI", layout="wide")
+student_access_control()
 st.title("Interview Practice")
 st.caption("Scores are practice feedback, not objective measures of employability.")
 roles = fetch_roles()

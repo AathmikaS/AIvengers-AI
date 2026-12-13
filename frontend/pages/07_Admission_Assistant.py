@@ -1,8 +1,9 @@
 import streamlit as st
 
-from frontend.ui import api_client, request_result
+from frontend.ui import api_client, request_result, student_access_control
 
 st.set_page_config(page_title="Admission Assistant | CareerPath AI", layout="wide")
+student_access_control()
 st.title("Admission Assistant")
 st.caption("Answers are based on approved indexed documents. Unverified answers are identified clearly.")
 with st.form("admission_question"):

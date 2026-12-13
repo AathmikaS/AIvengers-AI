@@ -30,7 +30,6 @@ def _chunk_text(text: str, document_name: str, page_number: int | None) -> list[
     if not text:
         return []
     chunks = []
-    step = CHUNK_SIZE - CHUNK_OVERLAP
     start = 0
     while start < len(text):
         end = min(start + CHUNK_SIZE, len(text))

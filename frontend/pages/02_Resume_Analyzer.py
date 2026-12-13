@@ -1,8 +1,9 @@
 import streamlit as st
 
-from frontend.ui import api_client, request_result
+from frontend.ui import api_client, request_result, student_access_control
 
 st.set_page_config(page_title="Resume Analyzer | CareerPath AI", layout="wide")
+student_access_control()
 st.title("Resume Analyzer")
 st.write("PDF and DOCX resumes are processed by the backend. Original files are discarded after analysis.")
 student_id = st.number_input("Student ID (optional; imports skills into this profile)", min_value=0, step=1, value=0)

@@ -1,8 +1,9 @@
 import streamlit as st
 
-from frontend.ui import api_client, fetch_roles, request_result
+from frontend.ui import api_client, fetch_roles, request_result, student_access_control
 
 st.set_page_config(page_title="Skill-Gap Analysis | CareerPath AI", layout="wide")
+student_access_control()
 st.title("Skill-Gap Analysis")
 st.write("Compare a student's stored skills and experience with one career's requirements.")
 student_id = st.number_input("Student ID", min_value=1, step=1, value=int(st.session_state.get("student_id", 1)))

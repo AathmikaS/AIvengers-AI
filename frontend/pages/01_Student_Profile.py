@@ -4,9 +4,10 @@ from datetime import date
 
 import streamlit as st
 
-from frontend.ui import api_client, request_result
+from frontend.ui import api_client, request_result, student_access_control
 
 st.set_page_config(page_title="Student Profile | CareerPath AI", layout="wide")
+student_access_control()
 st.title("Student Profile")
 st.caption("Create or view the profile used by recommendations and learning tools.")
 
@@ -44,8 +45,12 @@ if create:
             result = request_result(lambda: api_client().post("/students", json=payload), loading="Creating profile…")
             if result is not None:
                 st.session_state["student_id"] = result["student_id"]
+                st.session_state["pending_student_access_token"] = result["access_token"]
+                api_client().set_access_token(result["access_token"])
                 st.success(f"Created student profile {result['student_id']}.")
-                st.json(result)
+                st.success("A private access token was created. Save it securely; it is shown only once.")
+                st.code(result["access_token"], language=None)
+                st.json({key: value for key, value in result.items() if key != "access_token"})
 
 st.divider()
 st.subheader("View or update profile")

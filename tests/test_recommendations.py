@@ -56,7 +56,7 @@ def test_phase_two_sqlite_student_table_gets_profile_fields(tmp_path) -> None:
         ))
     migrate_student_profile_fields(engine)
     columns = {column["name"] for column in inspect(engine).get_columns("students")}
-    assert {"skills", "experience"}.issubset(columns)
+    assert {"skills", "experience", "access_token_hash"}.issubset(columns)
     engine.dispose()
 
 

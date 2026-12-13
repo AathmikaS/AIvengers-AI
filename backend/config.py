@@ -18,6 +18,7 @@ class Settings:
     """Settings needed to start the backend foundation."""
 
     database_url: str
+    admin_api_token: str
     app_env: str
     resume_max_upload_bytes: int
     resume_storage_dir: Path
@@ -63,6 +64,7 @@ def get_settings() -> Settings:
 
     return Settings(
         database_url=database_url,
+        admin_api_token=os.getenv("CAREERPATH_ADMIN_TOKEN", "").strip(),
         app_env=app_env,
         resume_max_upload_bytes=resume_max_upload_bytes,
         resume_storage_dir=resume_storage_dir,

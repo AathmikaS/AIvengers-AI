@@ -69,3 +69,9 @@ class StudentRead(StudentFields):
 
     model_config = ConfigDict(from_attributes=True)
     student_id: int
+
+
+class StudentCreated(StudentRead):
+    """Creation response; the owner token is shown once and never stored in plaintext."""
+
+    access_token: str

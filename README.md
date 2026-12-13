@@ -2,7 +2,7 @@
 
 AIvengers-AI (CareerPath AI) is a prototype education and career guidance platform. It combines a FastAPI backend with a multipage Streamlit frontend to help a student review resume-derived skills, explore possible careers, plan learning, inspect a limited academic prediction, find evidence-based admission information, and practice interviews.
 
-> **Prototype notice:** This application is not an admissions, hiring, or high-stakes student decision system. Career scores are compatibility scores, academic predictions are experimental, and AI feedback is for practice only. Authentication and multi-user authorization are not implemented; do not expose this development service to the public internet with real student data.
+> **Prototype notice:** This application is not an admissions, hiring, or high-stakes student decision system. Career scores are compatibility scores, academic predictions are experimental, and AI feedback is for practice only. Student-specific bearer-token authorization is implemented, but this remains a prototype: use HTTPS, a strong administrator secret, rate limits, and a production deployment review before internet exposure.
 
 ## Problem statement
 
@@ -142,6 +142,7 @@ Copy `.env.example` to `.env` for backend configuration. `.env` is ignored by Gi
 |---|---|---|
 | `APP_ENV` | `development` | Environment label. |
 | `DATABASE_URL` | `sqlite:///./data/aivengers_ai.db` | SQLAlchemy database URL. |
+| `CAREERPATH_ADMIN_TOKEN` | empty | Backend-only bearer token required to list all students and issue/rotate a student's access token. Configure a long random secret. |
 | `RESUME_MAX_UPLOAD_BYTES` | `10485760` | Backend resume upload limit in bytes (10 MiB). |
 | `RESUME_STORAGE_DIR` | `data/private_resumes` under project root | Temporary private resume processing directory. |
 | `GEMINI_ENABLED` | `false` | Master switch for optional Gemini calls. |
@@ -157,7 +158,7 @@ Gemini setup is optional. Place the key and model name in backend `.env`. Keep `
 
 ## Database and local data
 
-On backend startup, SQLAlchemy creates the student table and applies the included SQLite profile-field migration. The default database is `data/aivengers_ai.db`; database files are Git-ignored. A fresh database contains no student records. Create a profile through the Student Profile page or `POST /students`. Do not use real student data in a public demo without authorization and appropriate access controls.
+On backend startup, SQLAlchemy creates the student table and applies the included SQLite profile-field migration. The default database is `data/aivengers_ai.db`; database files are Git-ignored. A fresh database contains no student records. Create a profile through the Student Profile page or `POST /students`. Creation returns a random owner bearer token once; the database stores only its SHA-256 hash. Keep the token securely. The UI holds it in the current Streamlit session. Existing records created before this change have no owner token and require an administrator to issue one.
 
 Static catalog data is versioned in:
 
@@ -171,18 +172,20 @@ Admission documents are not included. Add approved sources under `data/admission
 
 ## API reference
 
-All endpoints are rooted at the backend base URL (default `http://127.0.0.1:8000`). JSON validation errors use FastAPI's `detail` response; common statuses include 400/422 for invalid input, 404 for missing records/catalog entries, 409 for duplicate student email, and 503 when the trained performance artifact is unavailable.
+All endpoints are rooted at the backend base URL (default `http://127.0.0.1:8000`). Send `Authorization: Bearer <student_access_token>` to student-owned endpoints and `Authorization: Bearer <CAREERPATH_ADMIN_TOKEN>` for administrator operations. JSON validation errors use FastAPI's `detail` response; common statuses include 400/422 for invalid input, 401 for missing/invalid credentials, 404 for missing records/catalog entries, 409 for duplicate student email, and 503 when the trained performance artifact is unavailable.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | `GET` | `/health` | API process liveness status (does not check database connectivity). |
 | `POST` | `/students` | Create a student profile. |
-| `GET` | `/students?skip=0&limit=100` | List profiles. |
-| `GET` | `/students/{student_id}` | Read a profile. |
-| `PUT` | `/students/{student_id}` | Replace profile fields. |
-| `DELETE` | `/students/{student_id}` | Delete a profile. |
-| `POST` | `/students/{student_id}/resume` | Analyze resume transiently and merge skills/experience into a profile. Multipart field: `file`. |
-| `GET` | `/students/{student_id}/journey?career_id=data-analyst&available_hours_per_week=6` | Profile readiness, recommendations, optional gap/roadmap/interview questions, performance status. |
+| `GET` | `/students?skip=0&limit=100` | Administrator bearer token required; list profiles. |
+| `GET` | `/students/{student_id}` | Student owner bearer token required. |
+| `PUT` | `/students/{student_id}` | Student owner bearer token required; replace profile fields. |
+| `DELETE` | `/students/{student_id}` | Student owner bearer token required; delete profile. |
+| `POST` | `/students/{student_id}/resume` | Student owner bearer token required; analyze resume transiently and merge skills/experience. Multipart field: `file`. |
+| `GET` | `/students/{student_id}/journey?career_id=data-analyst&available_hours_per_week=6` | Student owner bearer token required; profile readiness, recommendations, optional gap/roadmap/interview questions, performance status. |
+| `POST` | `/students/{student_id}/access-token` | Administrator bearer token required; issue or rotate the owner token for an existing profile. |
+| `POST` | `/students/{student_id}/access-token` | Administrator bearer token required; issue or rotate owner token for a legacy or locked profile. The returned token is shown once. |
 | `POST` | `/resumes/analyze` | Analyze PDF/DOCX without attaching fields to a profile. Multipart field: `file`. |
 | `GET` | `/students/{student_id}/recommendations` | Return up to three compatibility-ranked roles. |
 | `POST` | `/skill-gaps/analyze` | Compare a supplied profile with a career. |
@@ -195,7 +198,7 @@ All endpoints are rooted at the backend base URL (default `http://127.0.0.1:8000
 
 ### Example requests
 
-Create a profile:
+Create a profile (save the returned `access_token` securely; it is only returned once):
 
 ```powershell
 $body = @{
@@ -208,7 +211,9 @@ $body = @{
   academic_results = @{}
   interests = @("data", "analytics")
 } | ConvertTo-Json -Depth 5
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/students -ContentType "application/json" -Body $body
+$created = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/students -ContentType "application/json" -Body $body
+$studentToken = $created.access_token
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/students/$($created.student_id)" -Headers @{ Authorization = "Bearer $studentToken" }
 ```
 
 Analyze a resume without attaching it to a student:
@@ -258,16 +263,16 @@ Install dependencies, activate the virtual environment, and from the project roo
 python -m pytest -q
 ```
 
-Latest complete run: **93 passed, 0 failed** (2026-12-13), with eight upstream deprecation warnings. The suite includes student and route-handler behavior, resume parsing/error and size cases, manually labelled skill/recommendation/gap metrics, the complete route-handler student journey, admission citations/abstention and simulated provider failures, interview fallback, performance retraining/leakage checks, and saved artifact loading/prediction. The performance test skips its retraining case if the ignored UCI CSV is not available. Frontend source compiles, and API-client tests use mock HTTP transport.
+Latest complete run: **97 passed, 0 failed** (2026-12-13), with eight upstream deprecation warnings. Coverage includes owner/admin authorization and a real local HTTP profile/journey flow, resume parsing/error and size cases, manually labelled skill/recommendation/gap metrics, the full route-handler journey, admission citations/abstention and simulated provider failures, interview fallback, performance retraining/leakage checks, and saved artifact loading/prediction. The performance test skips its retraining case if the ignored UCI CSV is not available. Frontend source compiles, and API-client tests use mock HTTP transport.
 
-**Validation boundary:** Starlette `TestClient` and HTTPX `ASGITransport` hung on a minimal synchronous FastAPI test route in the validation environment. Therefore, full journey coverage is through route handlers and services with temporary SQLite, not a live ASGI transport test. Gemini quota/network behavior is fault-injected; no live Gemini API calls were made. No human-rated interview-answer dataset was available. Details and remaining validation limits are in [the Phase 13 report](docs/phase-13-validation-report.md).
+**Validation boundary:** Starlette `TestClient` and HTTPX `ASGITransport` hang on a minimal synchronous FastAPI test route in this environment; the student HTTP journey test launches Uvicorn locally instead. The full multi-module journey test also exercises route handlers/services with temporary SQLite. Gemini quota/network behavior is fault-injected; no live Gemini API calls were made. Independent human ratings are not available for the interview or recommendation benchmarks. Details and remaining validation limits are in [the Phase 13 report](docs/phase-13-validation-report.md).
 
 ## Privacy and repository hygiene
 
 - `.env`, `.env.*` (except `.env.example`), private resume directories, local databases, raw/processed datasets, admission documents, virtual environments, and generated model artifacts by default are Git-ignored.
 - The reviewed academic model and its metadata are explicit ignore exceptions; the model was trained from a public dataset and does not contain raw resume or student profile records.
 - Resume file bytes and full parsed text are discarded after analysis/import. Student profile fields are stored in the local database. Interview practice is stateless. Admission documents and their index remain local unless an operator explicitly enables external excerpt processing.
-- The backend has no authentication/authorization layer. Keep the service bound to a trusted development environment; do not publish it with student data.
+- Owner routes require per-student bearer tokens; all-student listing and token recovery require `CAREERPATH_ADMIN_TOKEN`. There is no self-service recovery, rate limiting, account lockout, or token expiry. Use HTTPS and protect administrator secrets in deployment.
 - This submission contains no screenshots because none were available in the repository at review time.
 
 ## Limitations, challenges, and future work
@@ -278,7 +283,7 @@ Latest complete run: **93 passed, 0 failed** (2026-12-13), with eight upstream d
 - Admission search uses local lexical TF-IDF rather than semantic embeddings; it can miss paraphrases. No admission corpus is shipped, scanned PDF OCR is unavailable, and factual reliability must be reviewed against official cited sources.
 - The interview local evaluator is a keyword/structure heuristic; no comparison with independent human ratings is available.
 - The performance model is based on a small historic dataset and one holdout split; calibration, contemporary external validation, and fairness checks remain future work.
-- Add authentication, authorization, deletion/retention workflows, rate limits, production database migrations, deployment configuration, version-pinned dependencies/CI, and real HTTP-level integration tests before a real-user deployment.
+- Add stronger account recovery, token revocation/expiry, rate limits, production database migrations, deployment configuration, and security testing before a real-user deployment.
 
 ## Suggested final Git commands
 
