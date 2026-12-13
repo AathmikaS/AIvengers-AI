@@ -1,0 +1,116 @@
+[
+  {
+    "career_id": "ai-engineer",
+    "title": "AI Engineer",
+    "required_skills": ["Python", "Machine Learning", "SQL"],
+    "preferred_skills": ["TensorFlow", "PyTorch", "Deep Learning", "Data Science"],
+    "education_requirements": {"minimum_level": "undergraduate", "relevant_fields": ["Computer Science", "Mathematics", "Data Science"]},
+    "interest_tags": ["artificial intelligence", "machine learning", "automation", "research"],
+    "experience_keywords": ["model", "machine learning", "prediction", "training"],
+    "skill_rationales": {
+      "Python": "Used to implement data pipelines, model training, and inference services.",
+      "Machine Learning": "Core methods are needed to train and evaluate predictive systems.",
+      "SQL": "Commonly used to retrieve and prepare data for model development.",
+      "TensorFlow": "A framework for building and deploying machine learning models.",
+      "PyTorch": "A framework used to develop and train deep learning models.",
+      "Deep Learning": "Useful for neural-network approaches to complex data tasks.",
+      "Data Science": "Provides methods for turning raw data into model-ready insights."
+    },
+    "description": "Build, evaluate, and integrate machine learning systems into software products."
+  },
+  {
+    "career_id": "data-analyst",
+    "title": "Data Analyst",
+    "required_skills": ["SQL", "Python", "Data Analysis"],
+    "preferred_skills": ["Power BI", "Microsoft Excel", "Statistics", "Tableau"],
+    "education_requirements": {"minimum_level": "diploma", "relevant_fields": ["Statistics", "Business", "Computer Science"]},
+    "interest_tags": ["data", "analytics", "visualization", "business", "statistics"],
+    "experience_keywords": ["dashboard", "report", "data analysis", "visualization"],
+    "skill_rationales": {
+      "SQL": "Used to query and combine data from relational systems.",
+      "Python": "Useful for repeatable data cleaning, analysis, and reporting.",
+      "Data Analysis": "The central work of interpreting data to answer business questions.",
+      "Power BI": "Used to create interactive reports and dashboards.",
+      "Microsoft Excel": "Commonly used for review, calculation, and communication of tabular data.",
+      "Statistics": "Supports sound interpretation of patterns, variation, and uncertainty.",
+      "Tableau": "Used to build visual reports and dashboards."
+    },
+    "description": "Turn structured data into reports, dashboards, and evidence that supports decisions."
+  },
+  {
+    "career_id": "software-engineer",
+    "title": "Software Engineer",
+    "required_skills": ["Python", "Java", "Git"],
+    "preferred_skills": ["SQL", "Docker", "JavaScript", "Problem Solving"],
+    "education_requirements": {"minimum_level": "diploma", "relevant_fields": ["Computer Science", "Software Engineering"]},
+    "interest_tags": ["software", "programming", "systems", "problem solving", "technology"],
+    "experience_keywords": ["software", "application", "api", "testing"],
+    "skill_rationales": {
+      "Python": "A general-purpose language used to implement and maintain software.",
+      "Java": "A common language for building production applications and services.",
+      "Git": "Tracks source changes and supports collaborative software development.",
+      "SQL": "Needed when applications store or query relational data.",
+      "Docker": "Packages software consistently for development and deployment.",
+      "JavaScript": "Enables interactive behavior in web applications.",
+      "Problem Solving": "Helps break down requirements and diagnose implementation issues."
+    },
+    "description": "Design, implement, test, and maintain software applications and services."
+  },
+  {
+    "career_id": "web-developer",
+    "title": "Web Developer",
+    "required_skills": ["HTML", "CSS", "JavaScript"],
+    "preferred_skills": ["React", "Node.js", "TypeScript", "Git"],
+    "education_requirements": {"minimum_level": "diploma", "relevant_fields": ["Computer Science", "Web Development", "Design"]},
+    "interest_tags": ["web", "frontend", "design", "user experience", "internet"],
+    "experience_keywords": ["website", "web application", "frontend", "interface"],
+    "skill_rationales": {
+      "HTML": "Structures the content and semantics of web pages.",
+      "CSS": "Controls responsive layout, styling, and visual presentation.",
+      "JavaScript": "Adds interactive behavior to browser-based applications.",
+      "React": "Supports component-based development of interactive interfaces.",
+      "Node.js": "Runs JavaScript services and tooling outside the browser.",
+      "TypeScript": "Adds static type checking to larger JavaScript codebases.",
+      "Git": "Tracks code changes and supports collaboration."
+    },
+    "description": "Create accessible websites and web applications across frontend and backend layers."
+  },
+  {
+    "career_id": "cybersecurity-analyst",
+    "title": "Cybersecurity Analyst",
+    "required_skills": ["Linux", "Network Security", "Security Analysis"],
+    "preferred_skills": ["Python", "AWS", "Risk Assessment", "Incident Response"],
+    "education_requirements": {"minimum_level": "diploma", "relevant_fields": ["Cybersecurity", "Computer Science", "Information Technology"]},
+    "interest_tags": ["cybersecurity", "security", "networks", "investigation", "privacy"],
+    "experience_keywords": ["incident", "vulnerability", "security", "network"],
+    "skill_rationales": {
+      "Linux": "Command-line and system knowledge helps investigate hosts and services.",
+      "Network Security": "Helps identify and reduce risks in networked systems.",
+      "Security Analysis": "Supports investigation and assessment of potential threats.",
+      "Python": "Can automate repetitive investigation and analysis tasks.",
+      "AWS": "Cloud security knowledge applies to hosted infrastructure and services.",
+      "Risk Assessment": "Prioritizes threats by their likelihood and potential impact.",
+      "Incident Response": "Guides containment, investigation, and recovery after security events."
+    },
+    "description": "Monitor systems, investigate security events, and help reduce organizational risk."
+  },
+  {
+    "career_id": "cloud-engineer",
+    "title": "Cloud Engineer",
+    "required_skills": ["AWS", "Linux", "Docker"],
+    "preferred_skills": ["Kubernetes", "Microsoft Azure", "Google Cloud", "Python"],
+    "education_requirements": {"minimum_level": "diploma", "relevant_fields": ["Computer Science", "Information Technology", "Cloud Computing"]},
+    "interest_tags": ["cloud", "infrastructure", "automation", "systems", "reliability"],
+    "experience_keywords": ["deployment", "infrastructure", "cloud", "container"],
+    "skill_rationales": {
+      "AWS": "Used to provision and operate cloud infrastructure and services.",
+      "Linux": "Supports administration and troubleshooting of common cloud hosts.",
+      "Docker": "Packages services into portable containers for deployment.",
+      "Kubernetes": "Coordinates deployment and scaling of containerized services.",
+      "Microsoft Azure": "A cloud platform used to build and operate hosted services.",
+      "Google Cloud": "A cloud platform used to provision infrastructure and data services.",
+      "Python": "Useful for infrastructure automation and operational tooling."
+    },
+    "description": "Build and operate secure, reliable cloud infrastructure and deployment platforms."
+  }
+]

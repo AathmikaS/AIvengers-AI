@@ -1,0 +1,150 @@
+{
+  "default_estimated_hours": 8,
+  "default_stage": "intermediate",
+  "skills": {
+    "Python": {
+      "stage": "beginner", "estimated_hours": 20,
+      "learning_objectives": ["Write reusable Python functions and modules.", "Read and transform structured data with standard data types."],
+      "project_exercises": ["Build a command-line tool that loads a small dataset, validates it, and produces a summary."],
+      "resources": [{"title": "Python for Beginners", "provider": "Python.org", "url": "https://www.python.org/about/gettingstarted/", "verified_on": "2026-12-13"}]
+    },
+    "SQL": {
+      "stage": "beginner", "estimated_hours": 16,
+      "learning_objectives": ["Write SELECT queries with filters, joins, and aggregates.", "Explain how relational tables and keys relate."],
+      "project_exercises": ["Create a small relational database and answer five questions using joins and aggregate queries."],
+      "resources": [{"title": "PostgreSQL Tutorial", "provider": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/tutorial.html", "verified_on": "2026-12-13"}]
+    },
+    "Machine Learning": {
+      "stage": "intermediate", "estimated_hours": 30,
+      "learning_objectives": ["Prepare data and fit a supervised estimator.", "Evaluate a model with a held-out dataset and suitable metrics."],
+      "project_exercises": ["Train and evaluate a small classifier; document its data split, metric, and limitations."],
+      "resources": [{"title": "Getting Started", "provider": "scikit-learn", "url": "https://scikit-learn.org/stable/getting_started.html", "verified_on": "2026-12-13"}]
+    },
+    "TensorFlow": {
+      "stage": "advanced", "estimated_hours": 20,
+      "learning_objectives": ["Build, train, and evaluate a small neural network with Keras.", "Interpret a training curve and compare training and test performance."],
+      "project_exercises": ["Reproduce the beginner image-classification walkthrough and write down one model limitation."],
+      "resources": [{"title": "TensorFlow 2 Quickstart for Beginners", "provider": "TensorFlow", "url": "https://www.tensorflow.org/tutorials/quickstart/beginner", "verified_on": "2026-12-13"}]
+    },
+    "PyTorch": {
+      "stage": "advanced", "estimated_hours": 22,
+      "learning_objectives": ["Load data with Dataset and DataLoader abstractions.", "Implement a training loop and save a trained model."],
+      "project_exercises": ["Train a small image classifier and compare its evaluation result with a simple baseline."],
+      "resources": [{"title": "Learn the Basics", "provider": "PyTorch", "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html", "verified_on": "2026-12-13"}]
+    },
+    "Deep Learning": {
+      "stage": "advanced", "estimated_hours": 24,
+      "learning_objectives": ["Describe layers, loss, optimization, and overfitting in a neural network.", "Train and evaluate a neural model using a repeatable workflow."],
+      "project_exercises": ["Build a small neural network experiment and compare it with a non-neural baseline."],
+      "resources": [{"title": "Learn the Basics", "provider": "PyTorch", "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html", "verified_on": "2026-12-13"}]
+    },
+    "Data Science": {
+      "stage": "intermediate", "estimated_hours": 24,
+      "learning_objectives": ["Use a reproducible notebook to inspect and clean tabular data.", "Summarize findings with descriptive analysis and a clear chart."],
+      "project_exercises": ["Explore a public tabular dataset, clean missing values, and produce a short findings notebook."],
+      "resources": [{"title": "Getting Started Tutorials", "provider": "pandas", "url": "https://pandas.pydata.org/pandas-docs/stable/getting_started/intro_tutorials/", "verified_on": "2026-12-13"}]
+    },
+    "Data Analysis": {
+      "stage": "beginner", "estimated_hours": 18,
+      "learning_objectives": ["Load, filter, group, and summarize a tabular dataset.", "Communicate a finding with a chart and supporting calculation."],
+      "project_exercises": ["Analyze a small public dataset and produce a one-page report with two charts and reproducible steps."],
+      "resources": [{"title": "Getting Started Tutorials", "provider": "pandas", "url": "https://pandas.pydata.org/pandas-docs/stable/getting_started/intro_tutorials/", "verified_on": "2026-12-13"}]
+    },
+    "Power BI": {
+      "stage": "intermediate", "estimated_hours": 18,
+      "learning_objectives": ["Load and transform data with Power Query.", "Create a clear report page with appropriate visuals and filters."],
+      "project_exercises": ["Build an interactive dashboard from a small CSV and explain two decisions it supports."],
+      "resources": [{"title": "Training for Power BI", "provider": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi", "verified_on": "2026-12-13"}]
+    },
+    "HTML": {
+      "stage": "beginner", "estimated_hours": 10,
+      "learning_objectives": ["Structure a page with semantic HTML elements.", "Use links, lists, images, and forms accessibly."],
+      "project_exercises": ["Build a small multi-section profile page with semantic landmarks and working navigation."],
+      "resources": [{"title": "Your First Website", "provider": "MDN Web Docs", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website", "verified_on": "2026-12-13"}]
+    },
+    "CSS": {
+      "stage": "beginner", "estimated_hours": 14,
+      "learning_objectives": ["Apply selectors, the box model, and responsive layout rules.", "Keep content usable across narrow and wide screens."],
+      "project_exercises": ["Style a semantic page with a responsive layout and verify it at mobile and desktop widths."],
+      "resources": [{"title": "Your First Website", "provider": "MDN Web Docs", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website", "verified_on": "2026-12-13"}]
+    },
+    "JavaScript": {
+      "stage": "intermediate", "estimated_hours": 24,
+      "learning_objectives": ["Use variables, functions, arrays, objects, and modules.", "Respond to browser events and update page content."],
+      "project_exercises": ["Add form validation and a searchable, filterable list to a small web page."],
+      "resources": [{"title": "Learn Web Development", "provider": "MDN Web Docs", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development", "verified_on": "2026-12-13"}]
+    },
+    "React": {
+      "stage": "intermediate", "estimated_hours": 24,
+      "learning_objectives": ["Compose components and pass data with props.", "Manage local state and render lists and conditional UI."],
+      "project_exercises": ["Build a small task tracker with reusable components, filters, and local state."],
+      "resources": [{"title": "Quick Start", "provider": "React", "url": "https://react.dev/learn", "verified_on": "2026-12-13"}]
+    },
+    "Node.js": {
+      "stage": "intermediate", "estimated_hours": 18,
+      "learning_objectives": ["Explain the Node.js runtime and asynchronous I/O model.", "Create a small HTTP service using built-in modules."],
+      "project_exercises": ["Build a small JSON API with validation and clear error responses."],
+      "resources": [{"title": "Introduction to Node.js", "provider": "Node.js Learn", "url": "https://nodejs.org/learn/getting-started/introduction-to-nodejs", "verified_on": "2026-12-13"}]
+    },
+    "TypeScript": {
+      "stage": "intermediate", "estimated_hours": 18,
+      "learning_objectives": ["Annotate functions and data structures with useful types.", "Use narrowing and interfaces to make JavaScript code safer to change."],
+      "project_exercises": ["Convert one small JavaScript application module to TypeScript and resolve its type errors."],
+      "resources": [{"title": "TypeScript Handbook", "provider": "TypeScript", "url": "https://www.typescriptlang.org/docs/handbook/intro.html", "verified_on": "2026-12-13"}]
+    },
+    "Git": {
+      "stage": "beginner", "estimated_hours": 8,
+      "learning_objectives": ["Create commits and inspect project history.", "Use branches to isolate and integrate a change."],
+      "project_exercises": ["Create a repository, make a feature branch, commit a change, and merge it."],
+      "resources": [{"title": "Git Tutorial", "provider": "Git", "url": "https://git-scm.com/docs/gittutorial.html", "verified_on": "2026-12-13"}]
+    },
+    "Docker": {
+      "stage": "intermediate", "estimated_hours": 16,
+      "learning_objectives": ["Build and run an image and configure its runtime.", "Explain the use of volumes and multi-container composition."],
+      "project_exercises": ["Containerize a small web service and run it with a persistent data volume."],
+      "resources": [{"title": "Get Started with Docker Containers", "provider": "Docker Docs", "url": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/", "verified_on": "2026-12-13"}]
+    },
+    "Kubernetes": {
+      "stage": "advanced", "estimated_hours": 24,
+      "learning_objectives": ["Deploy, expose, scale, and update a containerized application.", "Inspect workload state and diagnose a basic deployment problem."],
+      "project_exercises": ["Deploy a containerized sample app to a local learning cluster and document its service endpoint."],
+      "resources": [{"title": "Learn Kubernetes Basics", "provider": "Kubernetes", "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/", "verified_on": "2026-12-13"}]
+    },
+    "AWS": {
+      "stage": "intermediate", "estimated_hours": 20,
+      "learning_objectives": ["Describe core cloud concepts and identify common AWS services.", "Sketch a simple deployment with attention to identity and cost."],
+      "project_exercises": ["Plan a small static website deployment and list its storage, access, and cost controls."],
+      "resources": [{"title": "AWS Skill Builder", "provider": "Amazon Web Services", "url": "https://skillbuilder.aws/", "verified_on": "2026-12-13"}]
+    },
+    "Microsoft Azure": {
+      "stage": "intermediate", "estimated_hours": 20,
+      "learning_objectives": ["Explain cloud service models and core Azure architecture concepts.", "Identify suitable compute, storage, and identity services for a simple scenario."],
+      "project_exercises": ["Draw a basic cloud application architecture and justify each selected service."],
+      "resources": [{"title": "Azure Fundamentals Learning Path", "provider": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/learn/paths/azure-fundamentals/", "verified_on": "2026-12-13"}]
+    },
+    "Google Cloud": {
+      "stage": "intermediate", "estimated_hours": 20,
+      "learning_objectives": ["Locate foundational Google Cloud learning paths.", "Relate common cloud workload needs to compute, storage, and networking concepts."],
+      "project_exercises": ["Create a provider-neutral deployment diagram and map its components to Google Cloud services."],
+      "resources": [{"title": "Google Cloud Training Resources", "provider": "Google Cloud", "url": "https://cloud.google.com/learn/training", "verified_on": "2026-12-13"}]
+    },
+    "Linux": {
+      "stage": "beginner", "estimated_hours": 14,
+      "learning_objectives": ["Navigate the filesystem and manipulate files from a shell.", "Use pipes and commands safely to inspect system state."],
+      "project_exercises": ["Write a short shell workflow that organizes files and captures command output."],
+      "resources": [{"title": "The Linux Command Line for Beginners", "provider": "Ubuntu Documentation", "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/", "verified_on": "2026-12-13"}]
+    },
+    "Network Security": {
+      "stage": "intermediate", "estimated_hours": 20,
+      "learning_objectives": ["Identify common network security risks and protective controls.", "Map a simple network scenario to prevention, detection, and response measures."],
+      "project_exercises": ["Create a threat-and-control diagram for a small office network and explain each control."],
+      "resources": [{"title": "NIST Cybersecurity Framework 2.0", "provider": "NIST", "url": "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20", "verified_on": "2026-12-13"}]
+    },
+    "Incident Response": {
+      "stage": "advanced", "estimated_hours": 18,
+      "learning_objectives": ["Describe preparation, detection, response, and recovery activities.", "Use an incident scenario to record evidence, actions, and lessons learned."],
+      "project_exercises": ["Write a tabletop incident timeline with containment, communication, recovery, and review steps."],
+      "resources": [{"title": "NIST SP 800-61 Rev. 3", "provider": "NIST", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final", "verified_on": "2026-12-13"}]
+    }
+  }
+}

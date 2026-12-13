@@ -6,6 +6,8 @@ from sqlalchemy.orm import Session
 
 from backend.models.student import Student
 from backend.schemas.student import StudentCreate, StudentUpdate
+from backend.schemas.resume import ResumeAnalysis
+from backend.services.skill_extractor import normalize_skill_names
 
 
 class DuplicateStudentEmailError(Exception):
@@ -13,7 +15,9 @@ class DuplicateStudentEmailError(Exception):
 
 
 def create_student(db: Session, data: StudentCreate) -> Student:
-    student = Student(**data.model_dump())
+    values = data.model_dump()
+    values["skills"] = normalize_skill_names(values["skills"])
+    student = Student(**values)
     db.add(student)
     try:
         db.commit()
@@ -34,6 +38,8 @@ def get_student(db: Session, student_id: int) -> Student | None:
 
 def update_student(db: Session, student: Student, data: StudentUpdate) -> Student:
     for field, value in data.model_dump().items():
+        if field == "skills":
+            value = normalize_skill_names(value)
         setattr(student, field, value)
     try:
         db.commit()
@@ -42,6 +48,32 @@ def update_student(db: Session, student: Student, data: StudentUpdate) -> Studen
         raise DuplicateStudentEmailError from exc
     db.refresh(student)
     return student
+
+
+def merge_resume_profile(db: Session, student: Student, analysis: ResumeAnalysis) -> tuple[list[str], int]:
+    """Merge only extracted skills and experience; never retain resume bytes or full text."""
+    before_skills = {value.casefold() for value in (student.skills or [])}
+    student.skills = normalize_skill_names(
+        [*(student.skills or []), *(item.name for item in analysis.skills)]
+    )
+    added_skills = [value for value in student.skills if value.casefold() not in before_skills]
+
+    before_experience = {value.casefold() for value in (student.experience or [])}
+    merged_experience = list(student.experience or [])
+    added_experience = 0
+    for entry in analysis.experience:
+        if entry.casefold() not in before_experience:
+            merged_experience.append(entry)
+            before_experience.add(entry.casefold())
+            added_experience += 1
+    student.experience = merged_experience
+    try:
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    db.refresh(student)
+    return added_skills, added_experience
 
 
 def delete_student(db: Session, student: Student) -> None:

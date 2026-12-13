@@ -18,5 +18,7 @@ class Student(Base):
     email: Mapped[str] = mapped_column(String(254), nullable=False, unique=True, index=True)
     date_of_birth: Mapped[date] = mapped_column(Date, nullable=False)
     education_level: Mapped[str] = mapped_column(String(100), nullable=False)
+    skills: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
+    experience: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     academic_results: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     interests: Mapped[list] = mapped_column(JSON, nullable=False, default=list)

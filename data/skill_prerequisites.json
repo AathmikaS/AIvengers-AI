@@ -1,0 +1,16 @@
+{
+  "JavaScript": ["HTML", "CSS"],
+  "React": ["JavaScript"],
+  "Node.js": ["JavaScript"],
+  "TypeScript": ["JavaScript"],
+  "Machine Learning": ["Python", "SQL"],
+  "TensorFlow": ["Machine Learning"],
+  "PyTorch": ["Machine Learning"],
+  "Deep Learning": ["Machine Learning"],
+  "Data Science": ["Python", "Data Analysis"],
+  "Power BI": ["Data Analysis"],
+  "Kubernetes": ["Docker", "Linux"],
+  "Network Security": ["Linux"],
+  "Security Analysis": ["Network Security"],
+  "Incident Response": ["Security Analysis", "Network Security"]
+}

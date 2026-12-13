@@ -1,0 +1,35 @@
+[
+  {
+    "profile_id": "web-interest-secondary",
+    "profile": {
+      "skills": ["Python"],
+      "education_level": "secondary",
+      "interests": ["web", "frontend", "design"],
+      "experience": ["Built a website frontend interface"]
+    },
+    "relevant_career_ids": ["web-developer"],
+    "human_review_note": "Web development is directly supported by the expressed web interests and website experience; secondary education does not meet the catalog diploma minimum."
+  },
+  {
+    "profile_id": "security-analyst",
+    "profile": {
+      "skills": ["Linux", "Network Security", "Security Analysis", "AWS", "Python"],
+      "education_level": "undergraduate",
+      "interests": ["cybersecurity", "security", "networks"],
+      "experience": ["Investigated security incidents and vulnerabilities"]
+    },
+    "relevant_career_ids": ["cybersecurity-analyst"],
+    "human_review_note": "The profile has all three required catalog skills plus aligned interests and incident investigation experience."
+  },
+  {
+    "profile_id": "data-analyst",
+    "profile": {
+      "skills": ["Python", "SQL", "Data Analysis", "Power BI", "Excel", "Statistics"],
+      "education_level": "undergraduate",
+      "interests": ["data", "analytics", "visualization"],
+      "experience": ["Created reports, dashboards, and data visualizations"]
+    },
+    "relevant_career_ids": ["data-analyst"],
+    "human_review_note": "All required and preferred data-analysis skills are present alongside relevant interests and dashboard experience."
+  }
+]

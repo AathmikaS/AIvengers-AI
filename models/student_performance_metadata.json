@@ -1,0 +1,175 @@
+{
+  "dataset": "UCI Student Performance - Mathematics course (student-mat.csv)",
+  "source_url": "https://archive.ics.uci.edu/dataset/320/student%2Bperformance",
+  "license": "CC BY 4.0; attribution required",
+  "target_definition": "G3 < 10 is below_threshold; G3 >= 10 is at_or_above_threshold",
+  "positive_class": "below_threshold",
+  "prediction_timepoint": "After the second course period; G1 and G2 are available then.",
+  "excluded_target_or_post_target_features": [
+    "G3",
+    "absences"
+  ],
+  "feature_names": [
+    "studytime",
+    "failures",
+    "G1",
+    "G2",
+    "schoolsup",
+    "famsup",
+    "paid",
+    "activities",
+    "higher",
+    "internet"
+  ],
+  "random_seed": 42,
+  "test_size": 0.2,
+  "stratified_split": true,
+  "training_cross_validation": "5-fold StratifiedKFold; model selection by mean positive-class F1",
+  "selected_model": "Random Forest",
+  "selection_cv_metrics": {
+    "Logistic Regression": {
+      "f1_mean": 0.8309,
+      "f1_std": 0.0548,
+      "roc_auc_mean": 0.9638
+    },
+    "Decision Tree": {
+      "f1_mean": 0.8252,
+      "f1_std": 0.0442,
+      "roc_auc_mean": 0.8807
+    },
+    "Random Forest": {
+      "f1_mean": 0.87,
+      "f1_std": 0.0461,
+      "roc_auc_mean": 0.9705
+    },
+    "Gradient Boosting": {
+      "f1_mean": 0.8526,
+      "f1_std": 0.0671,
+      "roc_auc_mean": 0.9664
+    }
+  },
+  "test_metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.8734,
+      "precision": 0.7667,
+      "recall": 0.8846,
+      "f1": 0.8214,
+      "confusion_matrix_labels_below_then_at_or_above": [
+        [
+          23,
+          3
+        ],
+        [
+          7,
+          46
+        ]
+      ],
+      "roc_auc": 0.9681
+    },
+    "Decision Tree": {
+      "accuracy": 0.9114,
+      "precision": 0.8276,
+      "recall": 0.9231,
+      "f1": 0.8727,
+      "confusion_matrix_labels_below_then_at_or_above": [
+        [
+          24,
+          2
+        ],
+        [
+          5,
+          48
+        ]
+      ],
+      "roc_auc": 0.9144
+    },
+    "Random Forest": {
+      "accuracy": 0.8861,
+      "precision": 0.7931,
+      "recall": 0.8846,
+      "f1": 0.8364,
+      "confusion_matrix_labels_below_then_at_or_above": [
+        [
+          23,
+          3
+        ],
+        [
+          6,
+          47
+        ]
+      ],
+      "roc_auc": 0.9615
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.8987,
+      "precision": 0.8,
+      "recall": 0.9231,
+      "f1": 0.8571,
+      "confusion_matrix_labels_below_then_at_or_above": [
+        [
+          24,
+          2
+        ],
+        [
+          6,
+          47
+        ]
+      ],
+      "roc_auc": 0.9768
+    }
+  },
+  "data_quality": {
+    "source_rows": 395,
+    "training_rows": 316,
+    "test_rows": 79,
+    "missing_values_by_column": {
+      "school": 0,
+      "sex": 0,
+      "age": 0,
+      "address": 0,
+      "famsize": 0,
+      "Pstatus": 0,
+      "Medu": 0,
+      "Fedu": 0,
+      "Mjob": 0,
+      "Fjob": 0,
+      "reason": 0,
+      "guardian": 0,
+      "traveltime": 0,
+      "studytime": 0,
+      "failures": 0,
+      "schoolsup": 0,
+      "famsup": 0,
+      "paid": 0,
+      "activities": 0,
+      "nursery": 0,
+      "higher": 0,
+      "internet": 0,
+      "romantic": 0,
+      "famrel": 0,
+      "freetime": 0,
+      "goout": 0,
+      "Dalc": 0,
+      "Walc": 0,
+      "health": 0,
+      "absences": 0,
+      "G1": 0,
+      "G2": 0,
+      "G3": 0
+    },
+    "missing_value_total": 0,
+    "exact_duplicate_rows": 0,
+    "target_class_counts": {
+      "below_threshold": 130,
+      "at_or_above_threshold": 265
+    }
+  },
+  "sklearn_version": "1.5.2",
+  "decision_threshold": 0.5,
+  "limitations": [
+    "Small historic sample from two Portuguese schools; performance may not transfer to other populations or present-day settings.",
+    "G1 and G2 are valid early course grades for the stated timepoint but are strongly associated with G3.",
+    "Probability outputs are not calibrated and should not be interpreted as certainty.",
+    "Use only for supportive discussion; never for exclusion or high-stakes decisions."
+  ]
+}

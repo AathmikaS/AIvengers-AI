@@ -1,0 +1,20 @@
+[
+  {
+    "example_id": "ai-engineer-partial",
+    "career_id": "ai-engineer",
+    "student_profile": {"skills": ["Python", "SQL"], "experience": []},
+    "expected_missing": ["Machine Learning", "TensorFlow", "PyTorch", "Deep Learning", "Data Science"]
+  },
+  {
+    "example_id": "web-developer-partial",
+    "career_id": "web-developer",
+    "student_profile": {"skills": ["HTML", "JS", "React"], "experience": []},
+    "expected_missing": ["CSS", "Node.js", "TypeScript", "Git"]
+  },
+  {
+    "example_id": "data-analyst-partial",
+    "career_id": "data-analyst",
+    "student_profile": {"skills": ["SQL", "Python", "Excel"], "experience": []},
+    "expected_missing": ["Data Analysis", "Power BI", "Statistics", "Tableau"]
+  }
+]

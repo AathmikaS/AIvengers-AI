@@ -128,7 +128,7 @@ def test_student_api_rejects_invalid_input(changes: dict) -> None:
 def test_student_model_does_not_capture_unneeded_personal_data() -> None:
     assert set(Student.__table__.columns.keys()) == {
         "student_id", "full_name", "email", "date_of_birth", "education_level",
-        "academic_results", "interests",
+        "skills", "experience", "academic_results", "interests",
     }
 
 

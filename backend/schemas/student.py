@@ -12,6 +12,8 @@ class StudentFields(BaseModel):
     email: str = Field(min_length=3, max_length=254)
     date_of_birth: date
     education_level: str = Field(min_length=1, max_length=100)
+    skills: list[str] = Field(default_factory=list)
+    experience: list[str] = Field(default_factory=list)
     academic_results: dict[str, Any] = Field(default_factory=dict)
     interests: list[str] = Field(default_factory=list)
 
@@ -41,6 +43,16 @@ class StudentFields(BaseModel):
         cleaned = [item.strip() for item in values]
         if any(not item for item in cleaned):
             raise ValueError("Interests must not be blank")
+        return cleaned
+
+    @field_validator("skills", "experience", mode="before")
+    @classmethod
+    def validate_profile_items(cls, values: Any) -> Any:
+        if not isinstance(values, list):
+            return values
+        cleaned = [item.strip() if isinstance(item, str) else item for item in values]
+        if any(not isinstance(item, str) or not item for item in cleaned):
+            raise ValueError("Skills and experience entries must be non-blank text")
         return cleaned
 
 

@@ -7,6 +7,8 @@ build/
 dist/
 .venv/
 venv/
+env/
+ENV/
 
 # Environment and secrets
 .env
@@ -14,6 +16,8 @@ venv/
 !.env.example
 *.pem
 *.key
+.streamlit/secrets.toml
+secrets.toml
 
 # Local data and databases
 *.db
@@ -21,13 +25,19 @@ venv/
 *.sqlite3
 *.db-*
 *.sqlite-*
+*.sqlite-wal
+*.sqlite-shm
+*.db-wal
+*.db-shm
 data/raw/
 data/processed/
+data/admission_documents/
 /data/resumes/**
 !/data/resumes/.gitkeep
 **/uploads/
 **/uploaded_resumes/
 **/private_resumes/
+data/private_resumes/
 **/tmp/
 **/temp/
 *.tmp
@@ -38,6 +48,8 @@ data/processed/
 # artifacts or use a dedicated artifact store.
 models/*
 !models/.gitkeep
+!models/student_performance_pipeline.joblib
+!models/student_performance_metadata.json
 
 # Test, lint, and editor artifacts
 .pytest_cache/
