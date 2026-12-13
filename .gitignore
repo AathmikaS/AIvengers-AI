@@ -1,0 +1,54 @@
+# Python
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data and databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+data/raw/
+data/processed/
+/data/resumes/**
+!/data/resumes/.gitkeep
+**/uploads/
+**/uploaded_resumes/
+**/private_resumes/
+**/tmp/
+**/temp/
+*.tmp
+*.temp
+*.part
+
+# Generated model artifacts; commit only intentionally reviewed, non-sensitive
+# artifacts or use a dedicated artifact store.
+models/*
+!models/.gitkeep
+
+# Test, lint, and editor artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
